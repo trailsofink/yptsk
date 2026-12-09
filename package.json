@@ -5,13 +5,19 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node index.js"
+    "build": "node --env-file=.env index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
-    "comfy.js": "^1.1.29"
+    "@twurple/api": "^8.2.0",
+    "@twurple/auth": "^8.2.0",
+    "@twurple/chat": "^8.2.0",
+    "@twurple/easy-bot": "^8.2.0",
+    "@twurple/eventsub-ws": "^8.2.0",
+    "dotenv": "^18.0.10",
+    "fs": "^0.0.1-security"
   }
 }
