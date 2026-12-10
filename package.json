@@ -2,10 +2,10 @@
   "name": "twitch_taskbot",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node --env-file=.env index.js"
+    "build": "tsc",
+    "start": "node dist/index.js"
   },
   "keywords": [],
   "author": "",
@@ -19,5 +19,9 @@
     "@twurple/eventsub-ws": "^8.2.0",
     "dotenv": "^18.0.10",
     "fs": "^0.0.1-security"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }
