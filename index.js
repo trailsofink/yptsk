@@ -1,18 +1,15 @@
 import { RefreshingAuthProvider, StaticAuthProvider } from "@twurple/auth";
-import { ApiClient } from "@twurple/api";
 import { ChatClient } from "@twurple/chat";
-import { Bot, createBotCommand } from "@twurple/easy-bot";
 import { promises as fs } from "fs";
 
 process.loadEnvFile();
 
+const channelName = process.env.TWITCH_USER;
 const clientId = process.env.CLIENT_ID;
 const clientSecret = process.env.CLIENT_SECRET;
 const tokenData = JSON.parse(await fs.readFile("./tokens.json", "utf-8"));
-console.log(`CLIENT ID: ${clientId}`);
-console.log(`CLIENT SECRET: ${clientSecret}`);
-
 const authProvider = new RefreshingAuthProvider({ clientId, clientSecret });
+
 authProvider.onRefresh(
   async (userId, newTokenData) =>
     await fs.writeFile(
@@ -24,7 +21,10 @@ authProvider.onRefresh(
 
 await authProvider.addUserForToken(tokenData, ["chat"]);
 
-const chatClient = new ChatClient({ authProvider, channels: ["the_hun_"] });
+const chatClient = new ChatClient({
+  authProvider,
+  channels: [`${channelName}`],
+});
 
 chatClient.connect();
 
