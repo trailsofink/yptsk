@@ -1,6 +1,9 @@
 import { RefreshingAuthProvider, type AccessToken } from "@twurple/auth";
 import { ChatClient } from "@twurple/chat";
 import { promises as fs } from "fs";
+import { TaskManager } from "./tasks.js";
+import repl from "node:repl";
+import { extractUserName } from "@twurple/api";
 
 process.loadEnvFile();
 
@@ -41,57 +44,17 @@ chatClient.onMessage((channel, user, text, msg) => {
   if (text === "!ping") {
     chatClient.say(channel, "Pong!");
   }
+  if (text === "!addtask") {
+    chatClient.say(channel, "Task Added!");
+  }
+  // if (text === "!list") {
+  //   chatClient.say(channel, `${user.UserTaskList.getTasks()`);
+  // }
 });
-
-class Task {
-  id: number;
-  text: string;
-  completed: boolean;
-
-  constructor(text: string) {
-    this.id = UserTaskList.length;
-    this.text = text;
-    this.completed = false;
-  }
-}
-
-class UserTaskList {
-  userId: string;
-  tasks: Task[];
-
-  constructor(userId: string) {
-    this.userId = userId;
-    this.tasks = [];
-  }
-
-  addTask(task: string): Task {
-    const newTask = new Task(task);
-    this.tasks.push(newTask);
-    return newTask;
-  }
-
-  getTasks(): Task[] {
-    return this.tasks;
-  }
-}
-
-class TaskManager {
-  private userLists: Map<string, UserTaskList>;
-
-  constructor() {
-    this.userLists = new Map();
-  }
-
-  getListForUser(userId: string): UserTaskList {
-    let list = this.userLists.get(userId);
-    if (!list) {
-      list = new UserTaskList(userId);
-      this.userLists.set(userId, list);
-    }
-    return list;
-  }
-}
 
 const manager = new TaskManager();
 const aliceList = manager.getListForUser("alice_123");
 aliceList.addTask("finish project report");
+
+const r = repl.start({ prompt: "yptsk> " });
+r.context.manager = manager;
